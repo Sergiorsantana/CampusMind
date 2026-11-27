@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "campusmind"
+version = "0.1.0"
+description = "IA que interliga os setores da universidade: modelo pré-treinado + aprendizado semissupervisionado + aprendizado por reforço + RAG com normas citadas"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["numpy>=1.26", "scipy>=1.11", "scikit-learn>=1.3", "joblib>=1.3"]
+
+[project.optional-dependencies]
+pretrained = ["sentence-transformers>=3.0", "torch>=2.1"]
+app = ["streamlit>=1.40", "pandas>=2.0"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+campusmind = "campusmind.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["campusmind*"]
