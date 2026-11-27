@@ -25,7 +25,19 @@ Uma IA que conecta os setores da universidade (graduação, pós-graduação e s
 **Conclusão honesta:** o self-training e o label spreading ingênuos não ajudam (o modelo confirma os próprios erros).
 O modelo pré-treinado **congelado** não conhece o vocabulário acadêmico.
 
-## Próximo passo (o experimento estava rodando quando a máquina foi desligada)
+## Experimento 3: ajuste fino estilo SetFit + semissupervisionado (2 seeds, ~90 s por rodada em CPU)
+| rótulos | pré-treinado congelado | + ajuste fino SupCon | + pseudo-rótulos (logreg e kNN concordam) |
+|---|---|---|---|
+| 1% | 0,435 | 0,488 | **0,506** |
+| 2% | 0,601 | 0,609 | **0,649** |
+| 5% | 0,741 | **0,784** | 0,780 |
+
+Precisão dos pseudo-rótulos: cerca de 0,74 com 1%, 0,87 com 2% e 0,92 com 5% de rótulos.
+**Leitura:** com poucos rótulos (1–2%), o ajuste fino mais os pseudo-rótulos é o único caminho que melhora
+(+7 e +5 pontos sobre o congelado). Com 5%, a parte semissupervisionada já não acrescenta.
+Ideias: limiar adaptativo para os pseudo-rótulos, mais rodadas e mais épocas, e combinar com TF-IDF.
+
+## Próximo passo
 Ajuste fino contrastivo do encoder no estilo **SetFit** (perda SupCon), com os poucos rótulos, mais uma rodada
 semissupervisionada com pseudo-rótulos usados só quando a regressão logística e o kNN **concordam**.
 O script do experimento está em `experiments/exp3_setfit_semisup.py`.
