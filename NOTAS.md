@@ -38,9 +38,8 @@ Precisão dos pseudo-rótulos: cerca de 0,74 com 1%, 0,87 com 2% e 0,92 com 5% d
 Ideias: limiar adaptativo para os pseudo-rótulos, mais rodadas e mais épocas, e combinar com TF-IDF.
 
 ## Próximo passo
-Ajuste fino contrastivo do encoder no estilo **SetFit** (perda SupCon), com os poucos rótulos, mais uma rodada
-semissupervisionada com pseudo-rótulos usados só quando a regressão logística e o kNN **concordam**.
-O script do experimento está em `experiments/exp3_setfit_semisup.py`.
+Levar o método do experimento 3 (`experiments/exp3_setfit_semisup.py`) para dentro de `campusmind/semisup.py`
+como método `setfit_semi` e testar as ideias acima.
 
 Depois: bandit (RL), RAG com citações, app em Streamlit, testes, README e repositório no GitHub.
 
